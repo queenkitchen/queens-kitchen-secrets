@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queen's Kitchen Secrets | 女王の厨房秘密</title>
+    <meta name="description" content="女王の厨房秘密 - Queen's Kitchen Secrets | 精选日式料理、创意融合菜、快手家常菜、烘焙甜点与一人食食谱，每一道都是写给味蕾的情书">
+    <meta name="keywords" content="女王厨房,Queen's Kitchen,食谱,日式料理,创意融合,快手菜,烘焙甜点,一人食,美食博客">
+    <meta property="og:title" content="Queen's Kitchen Secrets | 女王の厨房秘密">
+    <meta property="og:description" content="精选日式料理、创意融合菜、快手家常菜、烘焙甜点与一人食食谱">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="index, follow">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;500;700&family=Noto+Serif+JP:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========================================
+           CSS 变量定义
+           ======================================== */
+        :root {
+            --bg-dark: #0f0f1a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #252542;
+            --gold-primary: #d4a574;
+            --gold-secondary: #c9a96e;
+            --gold-light: #e8d4a8;
+            --rose-gold: #b76e79;
+            --wine-red: #722f37;
+            --cream-white: #f5f0e8;
+            --text-light: #e8e0d5;
+            --text-muted: #9a9590;
+            --border-gold: rgba(212, 165, 116, 0.3);
+            --shadow-gold: rgba(212, 165, 116, 0.15);
+        }
+
+        /* ========================================
+           重置与基础样式
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* 背景纹理 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(ellipse at 20% 30%, rgba(212, 165, 116, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(183, 110, 121, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        a {
+            color: var(--gold-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--gold-light);
+        }
+
+        /* ========================================
+           装饰性元素
+           ======================================== */
+        .gold-divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            margin: 2rem auto;
+        }
+
+        .gold-divider-short {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            margin: 1rem auto;
+        }
+
+        /* 花藤装饰边框 */
+        .floral-border {
+            position: relative;
+            padding: 2rem;
+        }
+
+        .floral-border::before,
+        .floral-border::after {
+            content: '❧';
+            position: absolute;
+            font-size: 2rem;
+            color: var(--gold-primary);
+            opacity: 0.6;
+        }
+
+        .floral-border::before {
+            top: 0;
+            left: 0;
+        }
+
+        .floral-border::after {
+            bottom: 0;
+            right: 0;
+            transform: rotate(180deg);
+        }
+
+        /* ========================================
+           导航栏
+           ======================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(180deg, var(--bg-dark) 0%, transparent 100%);
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.3rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* 移动端菜单按钮 */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* ========================================
+           Hero 首屏
+           ======================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        /* 粒子/光晕效果背景 */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .glow-orb:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+            top: 10%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .glow-orb:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(183, 110, 121, 0.1) 0%, transparent 70%);
+            bottom: 20%;
+            right: 15%;
+            animation-delay: -3s;
+        }
+
+        .glow-orb:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.12) 0%, transparent 70%);
+            top: 40%;
+            right: 30%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Kaisei Decol', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: var(--gold-primary);
+            text-shadow: 
+                0 0 40px rgba(212, 165, 116, 0.3),
+                0 0 80px rgba(212, 165, 116, 0.1);
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+            position: relative;
+        }
+
+        .hero-title::before,
+        .hero-title::after {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .hero-title::before {
+            left: -3rem;
+        }
+
+        .hero-title::after {
+            right: -3rem;
+        }
+
+        .hero-subtitle {
+            font-family: 'Shippori Mincho', serif;
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            margin-bottom: 2rem;
+        }
+
+        .hero-slogan {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--cream-white);
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* 向下滚动指示 */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 40px;
+            border: 2px solid var(--gold-primary);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-indicator::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: var(--gold-primary);
+            border-radius: 2px;
+            animation: scrollDown 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes scrollDown {
+            0%, 100% { opacity: 1; top: 8px; }
+            50% { opacity: 0.3; top: 20px; }
+        }
+
+        /* ========================================
+           通用区块样式
+           ======================================== */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Kaisei Decol', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--gold-primary);
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* 滚动渐显动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========================================
+           About 关于板块
+           ======================================== */
+        .about {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content {
+            text-align: center;
+        }
+
+        .about-name {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-title {
+            color: var(--rose-gold);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .about-text {
+            color: var(--text-light);
+            line-height: 2;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .about-tag {
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--gold-primary);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--gold-primary);
+            transition: all 0.3s ease;
+        }
+
+        .about-tag:hover {
+            background: var(--gold-primary);
+            color: var(--bg-dark);
+        }
+
+        /* ========================================
+           Recipes 食谱板块
+           ======================================== */
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* 折叠食谱区 */
+        .recipe-card.hidden-recipe {
+            display: none;
+        }
+
+        .recipes-grid.expanded .recipe-card.hidden-recipe {
+            display: block;
+        }
+
+        .show-more-btn {
+            display: block;
+            margin: 2.5rem auto 0;
+            padding: 0.8rem 2.5rem;
+            background: transparent;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            font-family: 'Kaisei Decol', serif;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.1em;
+        }
+
+        .show-more-btn:hover {
+            background: var(--gold-primary);
+            color: var(--bg-dark);
+        }
+
+        .show-more-btn.hidden {
+            display: none;
+        }
+
+        /* 菜系分类筛选 */
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin: 2rem 0 2.5rem;
+        }
+
+        .category-btn {
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--border-gold);
+            border-radius: 30px;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Kaisei Decol', 'Noto Serif JP', serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.08em;
+        }
+
+        .category-btn:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+        }
+
+        .category-btn.active {
+            background: var(--gold-primary);
+            color: var(--bg-dark);
+            border-color: var(--gold-primary);
+        }
+
+        /* 食谱卡片动画 */
+        .recipe-card.filter-hide {
+            display: none;
+        }
+
+        .recipe-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .recipe-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(212, 165, 116, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 30px var(--shadow-gold);
+            border-color: var(--gold-primary);
+        }
+
+        .recipe-card:hover::before {
+            opacity: 1;
+        }
+
+        .recipe-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #2a2a4a 0%, #1a1a2e 50%, #252542 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .recipe-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recipe-content {
+            padding: 1.5rem;
+        }
+
+        .recipe-title {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 1.3rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .recipe-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .recipe-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .recipe-tag {
+            padding: 0.25rem 0.8rem;
+            background: rgba(212, 165, 116, 0.1);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: var(--gold-secondary);
+        }
+
+        /* ========================================
+           Gallery 作品集板块
+           ======================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 50%, rgba(15, 15, 26, 0.9) 100%);
+            opacity: 0;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            transition: border-color 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay::before {
+            border-color: var(--gold-primary);
+        }
+
+        .gallery-title {
+            font-family: 'Kaisei Decol', serif;
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========================================
+           Shop 电商板块
+           ======================================== */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .shop-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+            transition: all 0.4s ease;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .shop-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #2a2a4a 0%, #1a1a2e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .shop-content {
+            padding: 1.5rem;
+        }
+
+        .shop-tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background: var(--rose-gold);
+            color: var(--cream-white);
+            border-radius: 8px;
+            font-size: 0.7rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .shop-title {
+            font-family: 'Kaisei Decol', serif;
+            color: var(--cream-white);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .shop-price {
+            color: var(--gold-primary);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .ad-section {
+            margin-top: 4rem;
+            text-align: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(183, 110, 121, 0.1) 100%);
+            border-radius: 20px;
+            border: 1px dashed var(--border-gold);
+        }
+
+        .ad-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-secondary) 100%);
+            color: var(--bg-dark);
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px var(--shadow-gold);
+        }
+
+        .ad-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(212, 165, 116, 0.3);
+        }
+
+        /* ========================================
+           Contact 联系板块
+           ======================================== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            padding: 2rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--gold-primary);
+            border-color: var(--gold-primary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-gold);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 15px var(--shadow-gold);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-secondary) 100%);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(212, 165, 116, 0.3);
+        }
+
+        /* 食谱投稿区 */
+        .submit-section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border-gold);
+            padding: 2.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .submit-section h3 {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .submit-section .submit-note {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .submit-section .submit-note strong {
+            color: var(--rose-gold);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 0.95rem;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 15px var(--shadow-gold);
+        }
+
+        .review-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            background: rgba(212, 165, 116, 0.15);
+            color: var(--gold-primary);
+            border: 1px solid var(--border-gold);
+            margin-top: 0.5rem;
+        }
+
+        /* ========================================
+           Footer 页脚
+           ======================================== */
+        .footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-gold);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-icons {
+            margin-top: 1.5rem;
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+            opacity: 0.5;
+        }
+
+        /* ========================================
+           模态框
+           ======================================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 15, 26, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 20px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 0 60px var(--shadow-gold);
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-gold);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--gold-primary);
+            color: var(--bg-dark);
+        }
+
+        .modal-title {
+            font-family: 'Kaisei Decol', serif;
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+            padding-right: 3rem;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-recipe-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #2a2a4a 0%, #1a1a2e 100%);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .modal-recipe-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recipe-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .recipe-section h4 {
+            font-family: 'Kaisei Decol', serif;
+            color: var(--gold-primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .recipe-section ul,
+        .recipe-section ol {
+            padding-left: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .recipe-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* ========================================
+           响应式设计
+           ======================================== */
+        @media (max-width: 1024px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 15, 26, 0.98);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                border-bottom: 1px solid var(--border-gold);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-title::before,
+            .hero-title::after {
+                display: none;
+            }
+
+            .recipes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .modal-content {
+                max-height: 90vh;
+            }
+        }
+
+        /* ========================================
+           滚动条美化
+           ======================================== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         导航栏
+         ======================================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Queen's Kitchen</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">关于</a></li>
+                <li><a href="#recipes">食谱</a></li>
+                <li><a href="#gallery">作品集</a></li>
+                <li><a href="#shop">好物</a></li>
+                <li><a href="#submit-recipe">投稿</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         Hero 首屏
+         ======================================== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="glow-orb"></div>
+            <div class="glow-orb"></div>
+            <div class="glow-orb"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">女王の厨房秘密</h1>
+            <p class="hero-subtitle">QUEEN'S KITCHEN SECRETS</p>
+            <p class="hero-slogan">「每一道菜，都是写给味蕾的情书」</p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- ========================================
+         关于板块
+         ======================================== -->
+    <section class="section" id="about">
+        <h2 class="section-title fade-in">关于我</h2>
+        <div class="gold-divider fade-in"></div>
+        
+        <div class="about fade-in">
+            <div class="about-content">
+                <h3 class="about-name">深夜厨房女王</h3>
+                <p class="about-title">美食博主 · 厨房艺术家 · 味觉探险家</p>
+                <p class="about-text">
+                    欢迎来到我的厨房秘密基地！在这里，每一道料理都是精心编排的味觉乐章。
+                    我热爱探索食材的可能性，用心感受每一份食材的灵魂，将它们转化为人间烟火气。
+                    不管是快手家常菜还是精致的宴客大餐，我都相信：美食，是最低成本的奢华。
+                </p>
+                <p class="about-text">
+                    愿我的食谱能为你的餐桌增添一抹温柔，让每一餐都成为值得期待的仪式感时刻。
+                </p>
+                <div class="about-tags">
+                    <span class="about-tag">日式料理</span>
+                    <span class="about-tag">创意融合</span>
+                    <span class="about-tag">快手菜</span>
+                    <span class="about-tag">烘焙甜点</span>
+                    <span class="about-tag">一人食</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         食谱板块
+         ======================================== -->
+    <section class="section" id="recipes">
+        <h2 class="section-title fade-in">美味食谱</h2>
+        <p class="section-subtitle fade-in">精选私房菜谱，每一道都值得收藏</p>
+        <div class="gold-divider fade-in"></div>
+        
+        <!-- 菜系分类筛选 -->
+        <div class="category-filter fade-in">
+            <button class="category-btn active" onclick="filterRecipes('all')">全部</button>
+            <button class="category-btn" onclick="filterRecipes('japanese')">日式料理</button>
+            <button class="category-btn" onclick="filterRecipes('creative')">创意融合</button>
+            <button class="category-btn" onclick="filterRecipes('quick')">快手菜</button>
+            <button class="category-btn" onclick="filterRecipes('baking')">烘焙甜点</button>
+            <button class="category-btn" onclick="filterRecipes('solo')">一人食</button>
+        </div>
+        
+        <div class="recipes-grid">
+            <!-- 食谱卡片 1 -->
+            <div class="recipe-card fade-in" data-category="creative quick" onclick="openModal('recipe1')">
+                <div class="recipe-image"><img src="https://www.coze.cn/s/IwSuhD_lfqw/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="recipe-content">
+                    <h3 class="recipe-title">虾滑芝士脆皮鸡卷</h3>
+                    <p class="recipe-desc">外酥里嫩，虾滑Q弹爆汁，芝士拉丝诱惑，一口沦陷的罪恶美味。</p>
+                    <div class="recipe-tags">
+                        <span class="recipe-tag">空气炸锅</span>
+                        <span class="recipe-tag">聚会必备</span>
+                        <span class="recipe-tag">芝士控</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 食谱卡片 2 -->
+            <div class="recipe-card fade-in" data-category="solo quick" onclick="openModal('recipe2')">
+                <div class="recipe-image"><img src="https://www.coze.cn/s/JQN65aj03_8/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="recipe-content">
+                    <h3 class="recipe-title">番茄肥牛锅</h3>
+                    <p class="recipe-desc">酸甜浓郁的番茄汤底，肥牛鲜嫩入味，暖胃又暖心的治愈系美食。</p>
+                    <div class="recipe-tags">
+                        <span class="recipe-tag">一人食</span>
+                        <span class="recipe-tag">暖冬必备</span>
+                        <span class="recipe-tag">快手菜</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 食谱卡片 3 -->
+            <div class="recipe-card fade-in" data-category="baking japanese" onclick="openModal('recipe3')">
+                <div class="recipe-image"><img src="https://www.coze.cn/s/Hucs7KKKBdk/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="recipe-content">
+                    <h3 class="recipe-title">焦糖布丁烧</h3>
+                    <p class="recipe-desc">丝滑细腻的布丁体，焦糖脆壳轻轻一敲即碎，甜蜜暴击无法抵挡。</p>
+                    <div class="recipe-tags">
+                        <span class="recipe-tag">甜品</span>
+                        <span class="recipe-tag">日式</span>
+                        <span class="recipe-tag">经典</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 食谱卡片 4 -->
+            <div class="recipe-card fade-in hidden-recipe" data-category="creative japanese" onclick="openModal('recipe4')">
+                <div class="recipe-image" style="background: linear-gradient(135deg, #2a4a3a 0%, #1a3a2a 50%, #254535 100%);"></div>
+                <div class="recipe-content">
+                    <h3 class="recipe-title">柚子蜂蜜鸡翅</h3>
+                    <p class="recipe-desc">清新柚子香与蜂蜜甜完美融合，皮脆肉嫩，一吃就爱上的神仙口味。</p>
+                    <div class="recipe-tags">
+                        <span class="recipe-tag">烤箱菜</span>
+                        <span class="recipe-tag">创意</span>
+                        <span class="recipe-tag">开胃</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ✦ 新增食谱请复制以上 recipe-card 结构，class 加上 hidden-recipe 即可自动折叠 ✦ -->
+        </div>
+        <button class="show-more-btn" onclick="toggleRecipes()">展开更多食谱 ✦</button>
+    </section>
+
+    <!-- ========================================
+         作品集板块
+         ======================================== -->
+    <section class="section" id="gallery">
+        <h2 class="section-title fade-in">美食摄影</h2>
+        <p class="section-subtitle fade-in">镜头下的美味瞬间，记录每一份用心</p>
+        <div class="gold-divider fade-in"></div>
+        
+        <div class="gallery-grid fade-in">
+            <div class="gallery-item">
+                <div class="gallery-image"><img src="https://www.coze.cn/s/JoYDnoOsFt0/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="gallery-overlay">
+                    <span class="gallery-title">日式拉面特写</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><img src="https://www.coze.cn/s/JY_ThQrEbDo/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="gallery-overlay">
+                    <span class="gallery-title">草莓奶油蛋糕</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><img src="https://www.coze.cn/s/EaiCGge2nyU/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="gallery-overlay">
+                    <span class="gallery-title">香煎牛排</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><img src="https://www.coze.cn/s/BfWzPKfH5aE/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="gallery-overlay">
+                    <span class="gallery-title">精致下午茶</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><img src="https://www.coze.cn/s/HX-kNBVj2eQ/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="gallery-overlay">
+                    <span class="gallery-title">彩虹沙拉碗</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><img src="https://www.coze.cn/s/JK6rBlTpdHw/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="gallery-overlay">
+                    <span class="gallery-title">便当艺术</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image" style="background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);">🧁</div>
+                <div class="gallery-overlay">
+                    <span class="gallery-title">马卡龙色系杯子蛋糕</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image" style="background: linear-gradient(135deg, #4a4a3a 0%, #3a3a2a 100%);">🍲</div>
+                <div class="gallery-overlay">
+                    <span class="gallery-title">奶油蘑菇汤</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         电商板块
+         ======================================== -->
+    <section class="section" id="shop">
+        <h2 class="section-title fade-in">精选好物</h2>
+        <p class="section-subtitle fade-in">私藏的厨房神器，让烹饪更得心应手</p>
+        <div class="gold-divider fade-in"></div>
+        
+        <div class="shop-grid">
+            <div class="shop-card fade-in">
+                <div class="shop-image"><img src="https://www.coze.cn/s/GvfTz0ysYww/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="shop-content">
+                    <span class="shop-tag">厨房必备</span>
+                    <h3 class="shop-title">日式雪平锅 18cm</h3>
+                    <p class="shop-price">¥168</p>
+                </div>
+            </div>
+            
+            <div class="shop-card fade-in">
+                <div class="shop-image"><img src="https://www.coze.cn/s/JHcPya6oNE8/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="shop-content">
+                    <span class="shop-tag">私藏好物</span>
+                    <h3 class="shop-title">日本关孙六菜刀</h3>
+                    <p class="shop-price">¥288</p>
+                </div>
+            </div>
+            
+            <div class="shop-card fade-in">
+                <div class="shop-image"><img src="https://www.coze.cn/s/KPtjAAvMGKg/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="shop-content">
+                    <span class="shop-tag">厨房必备</span>
+                    <h3 class="shop-title">铸铁珐琅炖锅 20cm</h3>
+                    <p class="shop-price">¥458</p>
+                </div>
+            </div>
+            
+            <div class="shop-card fade-in">
+                <div class="shop-image"><img src="https://www.coze.cn/s/Ebw3tomLUMo/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="shop-content">
+                    <span class="shop-tag">私藏好物</span>
+                    <h3 class="shop-title">不锈钢量勺套装</h3>
+                    <p class="shop-price">¥68</p>
+                </div>
+            </div>
+            
+            <div class="shop-card fade-in">
+                <div class="shop-image"><img src="https://www.coze.cn/s/GDX7d1hJR-E/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="shop-content">
+                    <span class="shop-tag">食谱周边</span>
+                    <h3 class="shop-title">手账风格食谱本</h3>
+                    <p class="shop-price">¥38</p>
+                </div>
+            </div>
+            
+            <div class="shop-card fade-in">
+                <div class="shop-image"><img src="https://www.coze.cn/s/IaEFYpNAytk/" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="shop-content">
+                    <span class="shop-tag">调味神器</span>
+                    <h3 class="shop-title">日式调味料套装</h3>
+                    <p class="shop-price">¥128</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 广告合作入口 -->
+        <div class="ad-section fade-in">
+            <h3 style="font-family: 'Kaisei Decol', serif; font-size: 1.5rem; color: var(--gold-primary); margin-bottom: 0.5rem;">
+                🌸 品牌合作 · 广告投放
+            </h3>
+            <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto;">
+                如果您有优质的厨房产品或品牌希望合作推广，欢迎联系我们。
+                让美味与品质被更多人看见。
+            </p>
+            <a href="#contact" class="ad-btn">洽谈合作</a>
+        </div>
+    </section>
+
+    <!-- ========================================
+         联系板块
+         ======================================== -->
+    <section class="section" id="contact">
+        <h2 class="section-title fade-in">联系我</h2>
+        <p class="section-subtitle fade-in">期待与您一起探索美食的无限可能</p>
+        <div class="gold-divider fade-in"></div>
+        
+        <div class="contact-container">
+            <div class="contact-info fade-in">
+                <h3>开启美食之旅</h3>
+                <p>
+                    无论是食谱交流、品牌合作，还是单纯的美食聊天，
+                    我都很乐意与你交流。欢迎在社交平台找到我，
+                    或填写右侧表单发送消息。
+                </p>
+                <p>
+                    「愿每一份用心烹制的美食，都能温暖一个人的胃，治愈一颗心。」
+                </p>
+                <div class="social-links">
+                    <a href="https://www.xiaohongshu.com" target="_blank" class="social-link" title="小红书">📕</a>
+                    <span style="color: var(--text-muted); font-size: 0.8rem; margin-right: 1rem;">小红书</span>
+                    <a href="https://weibo.com" target="_blank" class="social-link" title="微博">📱</a>
+                    <a href="https://www.douyin.com" target="_blank" class="social-link" title="抖音">🎵</a>
+                    <a href="mailto:sebastian-manor@coze.email" class="social-link" title="邮箱">✉️</a>
+                </div>
+                <p style="margin-top: 1rem; color: var(--text-muted);">
+                    📧 商务合作邮箱：sebastian-manor@coze.email
+                </p>
+            </div>
+            
+            <form class="contact-form fade-in" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="contact">
+                <p class="hidden" style="display:none;"><label>别填这个 <input name="bot-field"></label></p>
+                <div class="form-group">
+                    <label for="name">您的称呼</label>
+                    <input type="text" id="name" name="name" placeholder="请输入您的姓名" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">邮箱地址</label>
+                    <input type="email" id="email" name="email" placeholder="请输入您的邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">留言内容</label>
+                    <textarea id="message" name="message" placeholder="想说些什么呢..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">发送消息 ✉️</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========================================
+         食谱投稿板块
+         ======================================== -->
+    <section class="section" id="submit-recipe">
+        <h2 class="section-title fade-in">投稿食谱</h2>
+        <p class="section-subtitle fade-in">分享你的拿手好菜，让更多人品尝你的味道</p>
+        <div class="gold-divider fade-in"></div>
+
+        <div class="submit-section fade-in">
+            <h3>✦ 投稿你的私房菜</h3>
+            <p class="submit-note">填写下方表单提交食谱，经过 <strong>女王审核</strong> 后即可上线展示。<br>我们期待每一位美食爱好者的独家秘方！</p>
+            <form id="recipeSubmitForm" name="recipe-submit" method="POST" data-netlify="true" netlify-honeypot="recipe-bot">
+                <input type="hidden" name="form-name" value="recipe-submit">
+                <p class="hidden" style="display:none;"><label>别填这个 <input name="recipe-bot"></label></p>
+                <div class="form-group">
+                    <label for="author-name">你的称呼 *</label>
+                    <input type="text" id="author-name" name="author" placeholder="怎么称呼你" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recipe-name">菜名 *</label>
+                        <input type="text" id="recipe-name" name="recipe_name" placeholder="比如：蒜香黄油虾" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="recipe-category">菜系分类 *</label>
+                        <select id="recipe-category" name="category" required>
+                            <option value="">请选择分类</option>
+                            <option value="日式料理">日式料理</option>
+                            <option value="创意融合">创意融合</option>
+                            <option value="快手菜">快手菜</option>
+                            <option value="烘焙甜点">烘焙甜点</option>
+                            <option value="一人食">一人食</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="recipe-desc">一句话描述 *</label>
+                    <input type="text" id="recipe-desc" name="description" placeholder="用一句话馋住别人" required>
+                </div>
+                <div class="form-group">
+                    <label for="recipe-ingredients">食材清单 *</label>
+                    <textarea id="recipe-ingredients" name="ingredients" placeholder="列出所需食材及用量，一行一个" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="recipe-steps">详细步骤 *</label>
+                    <textarea id="recipe-steps" name="steps" placeholder="写下烹饪步骤，越详细越好" rows="6" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="recipe-tips">小贴士（选填）</label>
+                    <textarea id="recipe-tips" name="tips" placeholder="有什么独门诀窍？" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="author-email">邮箱（选填，审核结果通知用）</label>
+                    <input type="email" id="author-email" name="email" placeholder="your@email.com">
+                </div>
+                <span class="review-badge">📝 提交后需经审核，通过后将在食谱板块展示</span>
+                <button type="submit" class="submit-btn" style="margin-top: 1.5rem;">提交食谱 ✦</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========================================
+         页脚
+         ======================================== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-icons">❧</div>
+            <div class="gold-divider-short"></div>
+            <div class="footer-logo">Queen's Kitchen Secrets</div>
+            <p class="footer-text">
+                © 2026 Queen's Kitchen Secrets. 用心烹饪，温暖生活。
+            </p>
+            <p class="footer-text" style="margin-top: 0.5rem; opacity: 0.6;">
+                Made with ❤️ and lots of delicious food.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         食谱模态框
+         ======================================== -->
+    <div class="modal" id="recipeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal()">×</button>
+                <h3 class="modal-title" id="modalTitle">食谱详情</h3>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 动态内容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         JavaScript
+         ======================================== -->
+    <script>
+        // ========================================
+        // 食谱数据
+        // ========================================
+        const recipes = {
+            recipe1: {
+                title: '虾滑芝士脆皮鸡卷',
+                content: `
+                    <div class="modal-recipe-image"><img src="https://www.coze.cn/s/IwSuhD_lfqw/" style="width:100%;height:100%;object-fit:cover;"></div>
+                    
+                    <div class="recipe-section">
+                        <h4>📝 简介</h4>
+                        <p style="color: var(--text-light);">
+                            这道虾滑芝士脆皮鸡卷绝对是聚会的人气王！外皮酥脆到咔嚓作响，
+                            虾滑Q弹鲜甜，中间的芝士在拉丝诱惑，一口咬下，层次感爆棚。
+                            做法简单，零失败，保证让你收获满满的赞叹！
+                        </p>
+                    </div>
+                    
+                    <div class="recipe-section">
+                        <h4>🥬 食材准备</h4>
+                        <ul>
+                            <li>鸡胸肉 2片</li>
+                            <li>虾滑 150g</li>
+                            <li>马苏里拉芝士 80g</li>
+                            <li>玉米淀粉 适量</li>
+                            <li>鸡蛋 1个</li>
+                            <li>面包糠 适量</li>
+                            <li>盐、黑胡椒 少许</li>
+                            <li>空气炸锅/烤箱</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="recipe-section">
+                        <h4>👩‍🍳 制作步骤</h4>
+                        <ol>
+                            <li><strong>处理鸡胸肉：</strong>将鸡胸肉片成薄片（约0.5cm厚），用刀背轻轻敲打，使肉质松弛，撒少许盐和黑胡椒腌制10分钟。</li>
+                            <li><strong>调制虾滑：</strong>虾滑中加入切碎的马苏里拉芝士，搅拌均匀，增加拉丝效果。</li>
+                            <li><strong>卷制：</strong>将虾滑馅料铺在鸡胸肉片上，卷起成柱状，尽量卷紧。</li>
+                            <li><strong>裹粉：</strong>依次裹上玉米淀粉→鸡蛋液→面包糠，确保每一处都均匀裹满。</li>
+                            <li><strong>空气炸：</strong>空气炸锅180°C，15-18分钟，中途翻面一次，直至表面金黄酥脆。</li>
+                            <li><strong>享用：</strong>取出稍微冷却，切成厚片，即可享受拉丝诱惑！</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="recipe-section">
+                        <h4>💡 小贴士</h4>
+                        <ul>
+                            <li>鸡胸肉一定要敲松，否则卷的时候容易裂开</li>
+                            <li>虾滑可以加入少许料酒去腥</li>
+                            <li>没有空气炸锅可用烤箱替代，温度时间相同</li>
+                            <li>趁热食用拉丝效果最佳！</li>
+                        </ul>
+                    </div>
+                `
+            },
+            recipe2: {
+                title: '番茄肥牛锅',
+                content: `
+                    <div class="modal-recipe-image"><img src="https://www.coze.cn/s/JQN65aj03_8/" style="width:100%;height:100%;object-fit:cover;"></div>
+                    
+                    <div class="recipe-section">
+                        <h4>📝 简介</h4>
+                        <p style="color: var(--text-light);">
+                            一锅酸甜开胃的番茄肥牛，是我深夜食堂的灵魂之作。
+                            肥牛吸饱了浓郁的番茄汤汁，嫩滑多汁，配上一碗热腾腾的米饭，
+                            每一口都是满足。简单快手，治愈系美食首选！
+                        </p>
+                    </div>
+                    
+                    <div class="recipe-section">
+                        <h4>🥬 食材准备</h4>
+                        <ul>
+                            <li>肥牛片 300g</li>
+                            <li>番茄 3个（约400g）</li>
+                            <li>番茄酱 2勺</li>
+                            <li>洋葱 半个</li>
+                            <li>蒜末 1勺</li>
+                            <li>生抽 1勺</li>
+                            <li>白糖 少许</li>
+                            <li>盐适量</li>
+                            <li>香菜/葱花 装饰</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="recipe-section">
+                        <h4>👩‍🍳 制作步骤</h4>
+                        <ol>
+                            <li><strong>处理番茄：</strong>番茄划十字，热水烫30秒去皮，切成小块备用。</li>
+                            <li><strong>炒香底料：</strong>锅中少许油，放入蒜末和洋葱丝炒香。</li>
+                            <li><strong>炒番茄：</strong>加入番茄块，中火翻炒至软烂出汁，加入番茄酱翻炒均匀。</li>
+                            <li><strong>调味煮汤：</strong>加入适量清水（或高汤），生抽、白糖、盐调味，煮沸后转小火煮5分钟。</li>
+                            <li><strong>烫肥牛：</strong>保持小火，肥牛片一片片放入，变色即可捞出（约30秒）。</li>
+                            <li><strong>装盘：</strong>撒上葱花香菜，热腾腾上桌！</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="recipe-section">
+                        <h4>💡 小贴士</h4>
+                        <ul>
+                            <li>肥牛不要煮太久，否则口感会变老变柴</li>
+                            <li>番茄要炒出汁，这是汤底浓郁的关键</li>
+                            <li>可以加入金针菇、豆腐等配菜，营养更丰富</li>
+                            <li>出锅前可加少许香油增香</li>
+                        </ul>
+                    </div>
+                `
+            },
+            recipe3: {
+                title: '焦糖布丁烧',
+                content: `
+                    <div class="modal-recipe-image"><img src="https://www.coze.cn/s/Hucs7KKKBdk/" style="width:100%;height:100%;object-fit:cover;"></div>
+                    
+                    <div class="recipe-section">
+                        <h4>📝 简介</h4>
+                        <p style="color: var(--text-light);">
+                            经典日式焦糖布丁，丝滑细腻的布丁体入口即化，
+                            表面那层焦糖脆壳轻轻一敲，清脆的声响让人心动。
+                            甜而不腻，奶香浓郁，是甜品控绝对不能错过的神仙美味！
+                        </p>
+                    </div>
+                    
+                    <div class="recipe-section">
+                        <h4>🥬 食材准备（约4杯）</h4>
+                        <ul>
+                            <li>鸡蛋 3个（蛋黄2个+全蛋1个）</li>
+                            <li>牛奶 200ml</li>
+                            <li>淡奶油 100ml</li>
+                            <li>细砂糖 50g（布丁用）</li>
+                            <li>细砂糖 60g（焦糖用）</li>
+                            <li>热水 30ml（焦糖用）</li>
+                            <li>香草精 几滴</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="recipe-section">
+                        <h4>👩‍🍳 制作步骤</h4>
+                        <ol>
+                            <li><strong>制作焦糖：</strong>60g糖放入锅中，小火加热至融化呈琥珀色，离火后快速加入热水（小心溅烫），搅拌均匀。平均倒入4个杯子底部，放入冰箱冷藏。</li>
+                            <li><strong>制作布丁液：</strong>牛奶和淡奶油混合，小火加热至边缘冒泡。另一个碗中打散鸡蛋和糖，加入香草精，慢慢倒入热牛奶液边倒边搅拌。</li>
+                            <li><strong>过滤：</strong>将布丁液过筛2次，去除气泡和蛋筋，口感更细腻。</li>
+                            <li><strong>装杯：</strong>将布丁液倒入已凝固焦糖的杯子中，约8分满。</li>
+                            <li><strong>水浴烘烤：</strong>烤盘加热水，水浴法150°C烤40-45分钟，或蒸锅中小火蒸15-20分钟。</li>
+                            <li><strong>冷却脱模：</strong>取出冷却后冷藏4小时以上，食用时倒扣盘中即可。</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="recipe-section">
+                        <h4>💡 小贴士</h4>
+                        <ul>
+                            <li>水浴法能确保布丁受热均匀，口感细腻不开裂</li>
+                            <li>焦糖加热水时一定要小心，操作要快</li>
+                            <li>布丁液过滤很关键，不可省略</li>
+                            <li>脱模时用牙签沿边缘划一圈，轻轻倒扣</li>
+                        </ul>
+                    </div>
+                `
+            },
+            recipe4: {
+                title: '柚子蜂蜜鸡翅',
+                content: `
+                    <div class="modal-recipe-image"><img src="https://www.coze.cn/s/HRM5VsE-MRo/" style="width:100%;height:100%;object-fit:cover;"></div>
+                    
+                    <div class="recipe-section">
+                        <h4>📝 简介</h4>
+                        <p style="color: var(--text-light);">
+                            清新的柚子香气搭配甜蜜的蜂蜜，裹着外酥里嫩的鸡翅，
+                            这款创意料理绝对是味蕾的惊喜！酸甜适中，皮脆肉嫩，
+                            一吃就爱上这个名字听起来就很高级的神仙口味～
+                        </p>
+                    </div>
+                    
+                    <div class="recipe-section">
+                        <h4>🥬 食材准备</h4>
+                        <ul>
+                            <li>鸡翅中 8个</li>
+                            <li>柚子蜜（或蜂蜜） 3勺</li>
+                            <li>柚子茶酱 2勺</li>
+                            <li>生抽 1勺</li>
+                            <li>料酒 1勺</li>
+                            <li>蒜末 1瓣</li>
+                            <li>姜末 少许</li>
+                            <li>白芝麻 装饰</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="recipe-section">
+                        <h4>👩‍🍳 制作步骤</h4>
+                        <ol>
+                            <li><strong>腌制鸡翅：</strong>鸡翅洗净，两面划几刀方便入味，加入料酒、生抽、蒜末、姜末，抓匀腌制30分钟以上。</li>
+                            <li><strong>调制酱汁：</strong>柚子蜜、柚子茶酱、1勺生抽混合均匀，调成酱汁备用。</li>
+                            <li><strong>煎制：</strong>锅中少许油，将鸡翅煎至两面金黄（可用空气炸锅200°C，12分钟）。</li>
+                            <li><strong>裹酱：</strong>倒入调好的柚子蜂蜜酱汁，小火不断翻拌，让每只鸡翅都均匀裹上酱汁。</li>
+                            <li><strong>收汁：</strong>大火收汁至酱汁浓稠挂壁，撒上白芝麻增香。</li>
+                            <li><strong>享用：</strong>装盘即可，趁热食用风味最佳！</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="recipe-section">
+                        <h4>💡 小贴士</h4>
+                        <ul>
+                            <li>没有柚子蜜可用蜂蜜+少许柚子茶替代</li>
+                            <li>鸡翅划刀时注意不要划断</li>
+                            <li>收汁时注意观察，防止糊锅</li>
+                            <li>可以撒些柚子皮屑增加香气</li>
+                        </ul>
+                    </div>
+                `
+            }
+        };
+
+        // ========================================
+        // 导航栏滚动效果
+        // ========================================
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ========================================
+        // 移动端菜单切换
+        // ========================================
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // 点击导航链接后关闭菜单
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ========================================
+        // 滚动渐显动画
+        // ========================================
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => fadeObserver.observe(el));
+
+        // ========================================
+        // 模态框功能
+        // ========================================
+        const modal = document.getElementById('recipeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+
+        function openModal(recipeId) {
+            const recipe = recipes[recipeId];
+            if (recipe) {
+                modalTitle.textContent = recipe.title;
+                modalBody.innerHTML = recipe.content;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // 食谱展开/折叠
+        function toggleRecipes() {
+            const grid = document.querySelector('.recipes-grid');
+            const btn = document.querySelector('.show-more-btn');
+            grid.classList.toggle('expanded');
+            if (grid.classList.contains('expanded')) {
+                btn.textContent = '收起食谱 ✦';
+            } else {
+                btn.textContent = '展开更多食谱 ✦';
+            }
+        }
+
+        // 菜系分类筛选
+        function filterRecipes(category) {
+            // 更新按钮状态
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.recipe-card');
+            const grid = document.querySelector('.recipes-grid');
+            const showMoreBtn = document.querySelector('.show-more-btn');
+
+            cards.forEach(card => {
+                const cats = card.getAttribute('data-category') || '';
+                if (category === 'all' || cats.includes(category)) {
+                    card.classList.remove('filter-hide');
+                } else {
+                    card.classList.add('filter-hide');
+                }
+            });
+
+            // 筛选时展开所有匹配卡片（含hidden-recipe）
+            const visibleHidden = document.querySelectorAll('.recipe-card.hidden-recipe:not(.filter-hide)');
+            if (category !== 'all' && visibleHidden.length > 0) {
+                grid.classList.add('expanded');
+                showMoreBtn.textContent = '收起食谱 ✦';
+            }
+            // 选"全部"时恢复默认折叠
+            if (category === 'all') {
+                grid.classList.remove('expanded');
+                showMoreBtn.textContent = '展开更多食谱 ✦';
+            }
+        }
+
+        // 点击模态框外部关闭
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // ESC键关闭模态框
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // ========================================
+        // 联系表单处理
+        // ========================================
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            // Netlify Forms 会自动处理提交，这里只做前端提示
+            setTimeout(() => {
+                alert('留言已发送！感谢您的来信，女王会尽快回复~ ✦');
+                contactForm.reset();
+            }, 500);
+        });
+
+        // 食谱投稿表单处理
+        // ========================================
+        const recipeSubmitForm = document.getElementById('recipeSubmitForm');
+        recipeSubmitForm.addEventListener('submit', (e) => {
+            setTimeout(() => {
+                alert('食谱投稿已提交！经过女王审核后即可上线展示，请耐心等待~ ✦');
+                recipeSubmitForm.reset();
+            }, 500);
+        });
+
+        // ========================================
+        // 平滑滚动增强
+        // ========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
